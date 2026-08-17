@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Валентинка для тебя ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Comfortaa:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comfortaa', cursive, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Оптимизированная карточка без тяжелого блюра */
+        .card {
+            background: #ffffff;
+            padding: 25px 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(214, 51, 132, 0.15);
+            max-width: 90vw;
+            width: 380px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            will-change: transform;
+        }
+
+        .photo-wrapper {
+            width: 100%;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 3px solid #fff;
+            margin-bottom: 20px;
+            background-color: #fff0f3;
+        }
+
+        .photo {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        h1 {
+            color: #ff3366;
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .romantic-text {
+            font-family: 'Caveat', cursive;
+            font-size: 26px;
+            color: #d63384;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            position: relative;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            touch-action: manipulation;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            will-change: transform;
+        }
+
+        #yesBtn {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: white;
+            z-index: 10;
+            transition: transform 0.2s ease-out;
+        }
+
+        #noBtn {
+            background: #adc178;
+            color: white;
+            position: relative;
+            z-index: 5;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Легкие сердечки с аппаратным ускорением */
+        .heart {
+            position: fixed;
+            bottom: -30px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 100;
+            will-change: transform, opacity;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translate3d(0, 0, 0) scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: translate3d(0, -105vh, 0) scale(1.2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Первая страница -->
+    <div id="page1" class="card">
+        <div class="photo-wrapper">
+            <img src="photo_2026-08-16_23-28-03.jpg" alt="Девушка" class="photo">
+        </div>
+        <h1>Ты меня любишь? ❤️</h1>
+        <div class="btn-group">
+            <button id="yesBtn" onclick="handleYes()">Да</button>
+            <button id="noBtn" onclick="moveNo()" onmouseover="moveNo()">Нет</button>
+        </div>
+    </div>
+
+    <!-- Вторая страница -->
+    <div id="page2" class="card hidden">
+        <div class="photo-wrapper">
+            <img src="ca336936fb865c7e6c0ae3ac7ca1d0da.jpg" alt="Котики" class="photo">
+        </div>
+        <div class="romantic-text">
+            Я тебя тоже очень сильно люблю ❤️<br><br>
+            Я тебя очень ценю и ты самый близкий человек что у меня есть ❤️
+        </div>
+    </div>
+
+    <script>
+        let yesClickCount = 0;
+        const maxClicks = 7;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+
+        function createHeart() {
+            // Ограничение: не больше 15 сердечек на экране одновременно
+            if (document.querySelectorAll('.heart').length > 15) return;
+
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            const hearts = ['❤️', '💖', '💕'];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            
+            heart.style.left = Math.random() * 90 + 5 + 'vw';
+            
+            const size = Math.random() * 12 + 20;
+            heart.style.fontSize = size + 'px';
+            
+            const duration = Math.random() * 1.5 + 2; 
+            heart.style.animationDuration = duration + 's';
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        function launchHearts(amount) {
+            for (let i = 0; i < amount; i++) {
+                setTimeout(createHeart, i * 120);
+            }
+        }
+
+        function handleYes() {
+            yesClickCount++;
+            launchHearts(4);
+
+            if (yesClickCount >= maxClicks) {
+                launchHearts(10);
+                document.getElementById('page1').classList.add('hidden');
+                document.getElementById('page2').classList.remove('hidden');
+            } else {
+                let currentScale = 1 + (yesClickCount * 0.22);
+                yesBtn.style.transform = `scale(${currentScale})`;
+            }
+        }
+
+        function moveNo() {
+            noBtn.style.position = 'fixed';
+            
+            const padding = 20;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moveNo();
+        });
+    </script>
+</body>
+</html>
